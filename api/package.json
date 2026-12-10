@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@codegenie/serverless-express": "^5.0.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.12.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  },
+  "name": "csp2-640-alaba-delloza",
+  "version": "1.0.0",
+  "description": "Booking System MVP requirements",
+  "main": "lambda.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
