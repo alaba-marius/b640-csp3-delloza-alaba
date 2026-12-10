@@ -1,7 +1,12 @@
 <script setup>
-// Stub: Member 1 replaces this with the product catalog
+import { useUserStore } from '../stores/user';
+import AdminDashboard from '../components/AdminDashboard.vue';
+import UserCatalog from '../components/UserCatalog.vue';
+
+const user = useUserStore();
 </script>
 
 <template>
-  <h1>Products</h1>
+  <AdminDashboard v-if="user.isAdmin" />
+  <UserCatalog v-else />
 </template>
