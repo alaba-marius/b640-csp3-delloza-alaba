@@ -57,3 +57,26 @@ select {
   font-family: inherit;
   font-size: inherit;
 }
+
+/* Global keyboard focus ring — visible on every interactive element.
+   Dark-section overrides (white outline) live in the scoped styles of HomePage.vue. */
+*:focus-visible {
+  outline: 2px solid var(--color-carbon-ink);
+  outline-offset: 2px;
+}
+
+/* Headings never orphan a trailing word. */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Reduced motion: remove all timed movement, keep everything static. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

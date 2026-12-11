@@ -14,7 +14,7 @@ async function fetchProducts() {
     const { data } = await api.get('/products/active');
     products.value = Array.isArray(data) ? data : [];
   } catch (err) {
-    error.value = err.message || 'Failed to load products.';
+    error.value = err.message || 'Could not load products.';
   } finally {
     loading.value = false;
   }
@@ -32,7 +32,7 @@ onMounted(fetchProducts);
     <div v-else-if="error" class="catalog-error">{{ error }}</div>
 
     <div v-else-if="products.length === 0" class="catalog-empty">
-      No products available right now
+      No products right now.
     </div>
 
     <div
@@ -48,13 +48,13 @@ onMounted(fetchProducts);
 
 <style scoped>
 .catalog-heading {
-  margin-top: var(--spacing-32);
-  font-family: var(--font-bryant-style-condensed-sans-bryant);
-  font-weight: var(--font-weight-bold);
-  font-size: 16px;
-  letter-spacing: 0.057em;
-  text-transform: uppercase;
-  margin-bottom: var(--spacing-24);
+  margin: 0 0 var(--spacing-24) 0;
+  font-family: var(--font-exposure-style-serif-exposure-10);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-heading-lg);
+  line-height: 1.10;
+  letter-spacing: -0.025em;
   color: var(--color-carbon-ink);
 }
 

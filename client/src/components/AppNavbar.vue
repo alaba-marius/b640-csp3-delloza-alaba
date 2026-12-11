@@ -28,7 +28,9 @@ function logout() {
 <template>
   <nav class="navbar">
     <div class="navbar-top">
-      <router-link to="/" class="brand">{{ SHOP_NAME }}</router-link>
+        <router-link to="/" class="brand" :aria-label="SHOP_NAME">
+          <img src="/nexora-horizontal.svg" :alt="SHOP_NAME" class="brand-logo" />
+        </router-link>
       <button
         class="nav-toggle"
         aria-label="Toggle menu"
@@ -90,6 +92,14 @@ function logout() {
   letter-spacing: 0.057em;
   color: var(--color-carbon-ink);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
 }
 
 .nav-toggle {

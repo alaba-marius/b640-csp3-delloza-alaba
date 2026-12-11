@@ -1,1 +1,1 @@
-export const SHOP_NAME = 'Gadget Shop';
+export const SHOP_NAME = 'Nexora';
