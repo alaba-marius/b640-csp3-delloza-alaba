@@ -46,7 +46,7 @@ function logout() {
         <router-link to="/" @click="closeMenu">Home</router-link>
         <router-link to="/products" @click="closeMenu">Products</router-link>
         <router-link to="/login" @click="closeMenu">Login</router-link>
-        <router-link to="/register" @click="closeMenu">Register</router-link>
+        <router-link to="/register" @click="closeMenu" class="nav-button">Register</router-link>
       </template>
       <template v-else-if="isAdmin">
         <router-link to="/" @click="closeMenu">Home</router-link>
@@ -159,6 +159,24 @@ function logout() {
   color: var(--color-carbon-ink);
 }
 
+/* Ghost button for the main signup action: flat, 4px radius, no fill. */
+.nav-menu a.nav-button {
+  padding: var(--spacing-8) var(--spacing-16);
+  border: 1px solid var(--color-slate);
+  border-radius: var(--radius-buttons);
+  color: var(--color-carbon-ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-menu a.nav-button:hover {
+  background-color: var(--color-fog);
+  border-color: var(--color-carbon-ink);
+}
+
+.nav-menu a.nav-button:active {
+  background-color: var(--color-mist);
+}
+
 /* Mobile: stacked in-flow menu below the brand row, toggled with the hamburger.
    Kept in the normal flow so it pushes page content down instead of overlapping it. */
 @media (max-width: 768px) {
@@ -194,6 +212,14 @@ function logout() {
 
   .nav-menu a:last-child {
     border-bottom: none;
+  }
+
+  /* In the stacked mobile menu Register goes back to a plain row. */
+  .nav-menu a.nav-button {
+    padding: var(--spacing-16) 0;
+    border: none;
+    border-radius: 0;
+    background: none;
   }
 }
 </style>
