@@ -14,7 +14,7 @@ async function fetchProducts() {
     const { data } = await api.get('/products/active');
     products.value = Array.isArray(data) ? data : [];
   } catch (err) {
-    error.value = err.message || 'Could not load products.';
+    error.value = "We couldn't load the products. Please try again.";
   } finally {
     loading.value = false;
   }
@@ -29,10 +29,14 @@ onMounted(fetchProducts);
 
     <div v-if="loading" class="catalog-loading">Loading products...</div>
 
-    <div v-else-if="error" class="catalog-error">{{ error }}</div>
+    <div v-else-if="error" class="catalog-error">
+      {{ error }}
+      <button type="button" class="catalog-retry" @click="fetchProducts">Try again</button>
+    </div>
 
     <div v-else-if="products.length === 0" class="catalog-empty">
       No products right now.
+      <router-link to="/" class="catalog-home">Back to home</router-link>
     </div>
 
     <div
@@ -47,6 +51,10 @@ onMounted(fetchProducts);
 </template>
 
 <style scoped>
+.user-catalog {
+  padding-top: var(--spacing-24);
+}
+
 .catalog-heading {
   margin: 0 0 var(--spacing-24) 0;
   font-family: var(--font-exposure-style-serif-exposure-10);
@@ -67,5 +75,48 @@ onMounted(fetchProducts);
 
 .catalog-error {
   color: var(--color-ember-red);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.catalog-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.catalog-retry,
+.catalog-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--spacing-8) var(--spacing-16);
+  font-family: var(--font-bryant-style-condensed-sans-bryant);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  letter-spacing: 0.038em;
+  text-transform: uppercase;
+  color: var(--color-carbon-ink);
+  border: 1px solid var(--color-ash-border);
+  border-radius: var(--radius-buttons);
+  background: var(--color-paper-white);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.catalog-retry:focus-visible,
+.catalog-home:focus-visible {
+  outline: 2px solid var(--color-carbon-ink);
+  outline-offset: 2px;
+}
+
+.catalog-retry:hover,
+.catalog-home:hover {
+  border-color: var(--color-carbon-ink);
 }
 </style>

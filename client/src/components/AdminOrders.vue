@@ -107,6 +107,7 @@ onMounted(fetchOrders);
 
 .table {
   width: 100%;
+  margin-bottom: 0;
   border-collapse: collapse;
 }
 
