@@ -151,7 +151,7 @@ async function handleSubmit() {
 
 input {
   width: 100%;
-  height: 40px;
+  height: 44px;
   border-radius: var(--radius-inputs);
   border: 1px solid var(--color-ash-border);
   background: var(--color-paper-white);
@@ -180,7 +180,7 @@ input.invalid {
 
 .btn-login {
   width: 100%;
-  height: 40px;
+  height: 44px;
   margin-top: var(--spacing-8);
   border: none;
   border-radius: var(--radius-buttons);

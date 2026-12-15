@@ -26,11 +26,14 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore();
-  if ((to.name === 'Register' || to.name === 'Login') && userStore.id) {
-    next({ name: 'Products' });
-  } else {
-    next();
+  if (to.name === 'Cart') {
+    if (!userStore.id) return next({ name: 'Login' });
+    if (userStore.isAdmin) return next({ name: 'Products' });
   }
+  if ((to.name === 'Register' || to.name === 'Login') && userStore.id) {
+    return next({ name: 'Products' });
+  }
+  next();
 });
 
 export default router;
