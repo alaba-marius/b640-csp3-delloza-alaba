@@ -1,0 +1,63 @@
+/* Toast style adapted from the "Notice" design (dot + one line of text), mapped to Nexora tokens.
+   Applies to Notyf toasts created in notify.js (className: 'nx-notice'). */
+.notyf {
+  padding: var(--spacing-16);
+}
+
+.notyf .notyf__toast.nx-notice {
+  --nx-dot: #8a8a8a;
+  width: auto;
+  min-width: 14em;
+  max-width: 22em;
+  padding: 0;
+  background: var(--color-fog) !important;
+  border: 1px solid var(--color-ash-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  color: var(--color-graphite);
+}
+
+.notyf .notyf__toast.nx-notice.nx-notice--success {
+  --nx-dot: #1fa750;
+}
+
+.notyf .notyf__toast.nx-notice.nx-notice--error {
+  --nx-dot: #d92d20;
+}
+
+.notyf .notyf__toast.nx-notice .notyf__wrapper {
+  align-items: flex-start;
+  gap: 0.65em;
+  padding: 0.65em 0.9em;
+}
+
+.notyf .notyf__toast.nx-notice .notyf__wrapper::before {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--nx-dot);
+}
+
+.notyf .notyf__toast.nx-notice .notyf__message {
+  font-family: var(--font-geist);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-carbon-ink);
+}
+
+.notyf .notyf__toast.nx-notice .notyf__ripple {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .notyf .notyf__toast.nx-notice {
+    width: 100%;
+    max-width: none;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+  }
+}
