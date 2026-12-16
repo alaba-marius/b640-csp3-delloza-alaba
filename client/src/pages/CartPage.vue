@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '../stores/user';
 import api from '../api';
@@ -13,6 +13,8 @@ const total = ref(0);
 const loading = ref(true);
 const err = ref(null);
 const rowBusy = ref({});
+const checkingOut = ref(false);
+const hasUnavailable = computed(() => items.value.some((i) => i.productFailed));
 
 const priceFormat = (p) => `₱${Number(p || 0).toLocaleString('en-PH')}`;
 
@@ -127,6 +129,26 @@ async function clearCart() {
   }
 }
 
+async function checkout() {
+  if (checkingOut.value || items.value.length === 0) return;
+  checkingOut.value = true;
+  try {
+    await api.post('/orders/checkout');
+    try {
+      await api.put('/cart/clear-cart');
+      success('Order placed. Thank you!');
+      router.push({ name: 'Home' });
+    } catch (e) {
+      error('Your order was placed, but we could not clear your cart. Please refresh.');
+      router.push({ name: 'Home' });
+    }
+  } catch (e) {
+    error(e.response?.data?.error || e.response?.data?.message || 'Could not complete checkout.');
+  } finally {
+    checkingOut.value = false;
+  }
+}
+
 onMounted(loadCart);
 </script>
 
@@ -198,7 +220,7 @@ onMounted(loadCart);
               </td>
               <td data-label="Subtotal">{{ priceFormat(item.subtotal) }}</td>
               <td>
-                <button type="button" class="remove-btn" :disabled="rowBusy[item.productId]" @click="removeItem(item)" :aria-label="'Remove ' + (item.product?.name || 'item') + ' from cart'">
+                <button type="button" class="remove-btn" :disabled="rowBusy[item.productId] || checkingOut" @click="removeItem(item)" :aria-label="'Remove ' + (item.product?.name || 'item') + ' from cart'">
                   Remove
                 </button>
               </td>
@@ -213,8 +235,9 @@ onMounted(loadCart);
           <span>{{ priceFormat(total) }}</span>
         </div>
         <div class="checkout-actions">
-          <button type="button" class="clear-btn" @click="clearCart">Clear Cart</button>
-          <button type="button" class="checkout-btn" disabled title="Coming soon">Checkout</button>
+          <button type="button" class="clear-btn" :disabled="checkingOut" @click="clearCart">Clear Cart</button>
+          <button type="button" class="checkout-btn" @click="checkout" :disabled="checkingOut || items.length === 0 || hasUnavailable">Checkout</button>
+	          <p v-if="hasUnavailable" class="checkout-note">Remove unavailable items to check out.</p>
         </div>
       </div>
     </div>
@@ -485,17 +508,40 @@ onMounted(loadCart);
   font-size: 14px;
   letter-spacing: 0.038em;
   text-transform: uppercase;
-  color: var(--color-carbon-ink);
-  background: var(--color-fog);
-  border: 1px solid var(--color-ash-border);
+  color: var(--color-paper-white);
+  border: none;
   border-radius: var(--radius-buttons);
-  cursor: not-allowed;
-  opacity: 0.6;
+  background: var(--color-carbon-ink);
+  cursor: pointer;
+}
+
+.checkout-btn:hover:not(:disabled) {
+  background: var(--color-obsidian);
+}
+
+.checkout-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.checkout-btn:focus-visible {
+  outline: 2px solid var(--color-carbon-ink);
+  outline-offset: 2px;
 }
 
 .checkout-btn:disabled {
+  color: var(--color-carbon-ink);
+  background: var(--color-fog);
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.checkout-note {
+  max-width: 320px;
+  margin: var(--spacing-8) 0 0 0;
+  font-size: 14px;
+  color: var(--color-graphite);
+  overflow-wrap: break-word;
+  white-space: normal;
 }
 
 /* Phone: stack table rows into cards, no horizontal scroll. */

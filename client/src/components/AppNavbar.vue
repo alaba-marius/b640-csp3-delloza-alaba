@@ -222,4 +222,44 @@ function logout() {
     background: none;
   }
 }
+
+/* Nav link hover (soft fill chip) and current-page underline.
+   Paint only: padding is cancelled by negative margin so link positions do not change. */
+.nav-menu a:not(.nav-button) {
+  padding: var(--spacing-4) var(--spacing-8);
+  margin: calc(var(--spacing-4) * -1) calc(var(--spacing-8) * -1);
+  border-radius: var(--radius-buttons);
+  transition: background-color 0.15s ease;
+}
+
+.nav-menu a.router-link-active:not(.nav-button),
+.nav-menu a.router-link-exact-active:not(.nav-button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .nav-menu a:not(.nav-button):not(.router-link-active):not(.router-link-exact-active):hover {
+    background-color: var(--color-fog);
+  }
+  .nav-menu a:not(.nav-button):not(.router-link-active):not(.router-link-exact-active):active {
+    background-color: var(--color-mist);
+  }
+}
+
+/* Stacked mobile menu: keep the existing row padding and dividers; extend only the hover fill 8px sideways. */
+@media (max-width: 768px) {
+  .nav-menu a:not(.nav-button) {
+    padding: var(--spacing-16) 0;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+@media (hover: hover) and (max-width: 768px) {
+  .nav-menu a:not(.nav-button):not(.router-link-active):not(.router-link-exact-active):hover {
+    box-shadow: calc(var(--spacing-8) * -1) 0 0 var(--color-fog), var(--spacing-8) 0 0 var(--color-fog);
+  }
+}
 </style>
