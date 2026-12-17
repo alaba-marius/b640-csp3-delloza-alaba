@@ -57,6 +57,7 @@ function logout() {
         <router-link to="/" @click="closeMenu">Home</router-link>
         <router-link to="/products" @click="closeMenu">Products</router-link>
         <router-link to="/cart" @click="closeMenu">Cart</router-link>
+        <router-link to="/orders" @click="closeMenu">Orders</router-link>
         <router-link to="/logout" @click="closeMenu">Logout</router-link>
       </template>
     </div>

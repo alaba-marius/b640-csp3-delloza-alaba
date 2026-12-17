@@ -7,6 +7,7 @@ import LogoutPage from '../pages/LogoutPage.vue';
 import ProductsPage from '../pages/ProductsPage.vue';
 import ProductDetailsPage from '../pages/ProductDetailsPage.vue';
 import CartPage from '../pages/CartPage.vue';
+import OrdersPage from '../pages/OrdersPage.vue';
 import ErrorPage from '../pages/ErrorPage.vue';
 
 const router = createRouter({
@@ -19,6 +20,7 @@ const router = createRouter({
     { path: '/products', name: 'Products', component: ProductsPage },
     { path: '/products/:productId', name: 'ProductDetails', component: ProductDetailsPage },
     { path: '/cart', name: 'Cart', component: CartPage },
+    { path: '/orders', name: 'Orders', component: OrdersPage },
     // Catch-all 404 — must stay last.
     { path: '/:pathMatch(.*)*', name: 'Error404', component: ErrorPage },
   ],
@@ -26,6 +28,10 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore();
+  if (to.name === 'Orders') {
+    if (!userStore.id) return next({ name: 'Login' });
+    if (userStore.isAdmin) return next({ name: 'Products' });
+  }
   if (to.name === 'Cart') {
     if (!userStore.id) return next({ name: 'Login' });
     if (userStore.isAdmin) return next({ name: 'Products' });

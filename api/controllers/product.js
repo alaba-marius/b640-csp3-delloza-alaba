@@ -4,13 +4,13 @@ const Product = require("../models/Product.js");
 
 module.exports.createProduct = async (req, res) => {
   try {
-    const { name, description, price } = req.body;
+    const { name, description, price, image } = req.body;
 
     if (!name || !description || !price) {
       return res.status(400).json({ error: "All fields are required" });
     }
 
-    const product = await Product.create({ name, description, price });
+    const product = await Product.create({ name, description, price, image: image ?? "" });
     return res.status(201).json(product);
   } catch (err) {
     return res.status(500).json({ error: "Failed in Create", details: err });
@@ -55,6 +55,7 @@ module.exports.updateProduct = async (req, res) => {
     if (req.body.name !== undefined) updates.name = req.body.name;
     if (req.body.description !== undefined) updates.description = req.body.description;
     if (req.body.price !== undefined) updates.price = req.body.price;
+    if (req.body.image !== undefined) updates.image = req.body.image;
 
     const product = await Product.findByIdAndUpdate(req.params.productId, updates, { new: true });
     if (!product) {

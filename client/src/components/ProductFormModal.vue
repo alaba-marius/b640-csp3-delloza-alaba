@@ -17,7 +17,8 @@ const submitLabel = computed(() => (isAdd.value ? 'Create' : 'Save Changes'));
 const name = ref('');
 const description = ref('');
 const price = ref('');
-const touched = reactive({ name: false, description: false, price: false });
+const image = ref('');
+const touched = reactive({ name: false, description: false, price: false, image: false });
 const serverError = ref(null);
 const saving = ref(false);
 let returnEl = null;
@@ -38,6 +39,9 @@ const errors = computed(() => {
       e.price = 'Price must be greater than 0.';
     }
   }
+  if (touched.image && image.value.trim() && !/^https?:\/\//i.test(image.value.trim())) {
+    e.image = 'Image URL must start with http:// or https://.';
+  }
   return e;
 });
 
@@ -45,7 +49,8 @@ const isFormValid = computed(() => {
   return (
     Boolean(name.value.trim()) &&
     Boolean(description.value.trim()) &&
-    Number(price.value) > 0
+    Number(price.value) > 0 &&
+    (!touched.image || !image.value.trim() || /^https?:\/\//i.test(image.value.trim()))
   );
 });
 
@@ -58,14 +63,17 @@ watch(
         name.value = props.product.name;
         description.value = props.product.description;
         price.value = String(props.product.price ?? '');
+        image.value = String(props.product.image ?? '');
       } else {
         name.value = '';
         description.value = '';
         price.value = '';
+        image.value = '';
       }
       touched.name = false;
       touched.description = false;
       touched.price = false;
+      touched.image = false;
       serverError.value = null;
       nextTick(() => {
         nameInputRef.value?.focus();
@@ -94,6 +102,7 @@ async function handleSubmit(e) {
   touched.name = true;
   touched.description = true;
   touched.price = true;
+  touched.image = true;
   if (!isFormValid.value) {
     return;
   }
@@ -104,6 +113,7 @@ async function handleSubmit(e) {
       name: name.value.trim(),
       description: description.value.trim(),
       price: Number(price.value),
+      image: image.value.trim(),
     };
     if (isAdd.value) {
       await api.post('/products/', payload);
@@ -196,6 +206,22 @@ async function handleSubmit(e) {
             />
             <p v-if="touched.price && errors.price" class="inline-error">
               {{ errors.price }}
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="admin-modal-image">Image URL</label>
+            <input
+              id="admin-modal-image"
+              v-model="image"
+              type="url"
+              placeholder="https://..."
+              autocomplete="off"
+              :class="{ invalid: touched.image && errors.image }"
+              @blur="touched.image = true"
+            />
+            <p v-if="touched.image && errors.image" class="inline-error">
+              {{ errors.image }}
             </p>
           </div>
 

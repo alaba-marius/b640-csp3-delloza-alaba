@@ -1,16 +1,27 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const props = defineProps(['product']);
 
 const router = useRouter();
 
+const imageFailed = ref(false);
+
 const price = computed(() => `₱${Number(props.product.price).toLocaleString('en-PH')}`);
 </script>
 
 <template>
   <div class="card product-card h-100">
+    <img
+      v-if="product.image && !imageFailed"
+      class="product-image"
+      :src="product.image"
+      :alt="product.name"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      @error="imageFailed = true"
+    />
     <div class="card-body">
       <h5 class="card-title">{{ product.name }}</h5>
       <p class="card-text product-description">{{ product.description }}</p>
@@ -32,6 +43,7 @@ const price = computed(() => `₱${Number(props.product.price).toLocaleString('e
   border-radius: var(--radius-cards);
   box-shadow: none;
   background: var(--color-paper-white);
+  overflow: hidden;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
@@ -53,6 +65,13 @@ const price = computed(() => `₱${Number(props.product.price).toLocaleString('e
   word-wrap: break-word;
   font-size: 18px;
   line-height: 1.3;
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
 }
 
 .product-description {

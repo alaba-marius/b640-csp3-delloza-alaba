@@ -13,6 +13,7 @@ const product = ref(null);
 const loading = ref(true);
 const notFound = ref(false);
 const failed = ref(false);
+const imageFailed = ref(false);
 const quantity = ref(1);
 const adding = ref(false);
 
@@ -122,7 +123,16 @@ async function addToCart() {
         <router-link :to="{ name: 'Products' }" class="detail-back">Back to products</router-link>
       </div>
       <div class="detail-right">
-        <div class="placeholder-panel">
+        <img
+          v-if="product.image && !imageFailed"
+          class="detail-image"
+          :src="product.image"
+          :alt="product.name"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          @error="imageFailed = true"
+        />
+        <div v-else class="placeholder-panel">
           <span class="placeholder-label">No image yet</span>
         </div>
       </div>
@@ -184,6 +194,14 @@ async function addToCart() {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
+}
+
+.detail-image {
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--color-ash-border);
+  border-radius: var(--radius-md);
+  display: block;
 }
 
 .placeholder-panel {
